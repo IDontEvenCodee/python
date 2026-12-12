@@ -1,4 +1,6 @@
 import random
+import csv
+import os
 
 
 def get_valid_rolls():
@@ -38,6 +40,7 @@ def calculate_statistics(rolls):
   return frequency, total, average, most_frequent, max_freq
 
 
+
 def display_results(frequency, total, average, most_frequent, max_freq):
   
   freq_str = " | ".join(
@@ -54,6 +57,28 @@ def display_results(frequency, total, average, most_frequent, max_freq):
     faces_str = " and ".join(map(str, most_frequent))
     print(f"Most frequent: {faces_str} ({max_freq} {time_word} each)")
 
+def save_to_csv(num_rolls, rolls, frequency, total, average,
+                most_frequent, max_freq):
+
+    file_exists = os.path.isfile("dice_results.csv")
+
+    with open("dice_results.csv", "a", newline="") as file:
+        writer = csv.writer(file)
+
+        if not file_exists:
+            writer.writerow([
+                "Rolls", "Results", "Total", "Average", "Most Frequent"
+            ])
+
+        writer.writerow([
+            num_rolls,
+            rolls,
+            total,
+            average,
+            most_frequent
+        ])
+
+    print("Data saved successfully!")
 
 def main():
   while True:
@@ -64,6 +89,10 @@ def main():
     frequency, total, average, most_frequent, max_freq = calculate_statistics(
         rolls
     )
+    save_to_csv(
+    num_rolls, rolls, frequency, total, average,
+    most_frequent, max_freq
+)
     display_results(frequency, total, average, most_frequent, max_freq)
 
     while True:
